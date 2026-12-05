@@ -1,0 +1,55 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace LaneHopper
+{
+    public class PlayerLaneMover : MonoBehaviour
+    {
+        [SerializeField] private float _laneWidth = 1.5f;
+        [SerializeField] private float _moveSpeed = 15f;
+
+        private int _currentLane = 1; // 0 = left, 1 = middle, 2 = right
+
+        private void Update()
+        {
+            HandleInput();
+            MoveToTargetLane();
+        }
+
+        private void HandleInput()
+        {
+            if(Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
+            {
+                float touchX = Pointer.current.position.ReadValue().x;
+                ChangeLaneByScreenPosition(touchX);
+            }
+        }
+
+        private void ChangeLaneByScreenPosition(float screenX)
+        {
+            if(screenX < Screen.width * 0.5f)
+            {
+                _currentLane--;
+            }
+            else
+            {
+                _currentLane++;
+            }
+            // Keep the lane inside 0..2
+            _currentLane = Mathf.Clamp(_currentLane, 0, 2);
+        }
+
+        private void MoveToTargetLane()
+        {
+            float targetX = (_currentLane - 1) * _laneWidth;
+
+            Vector3 targetPosition = new Vector3(targetX, transform.position.y, transform.position.z);
+
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                targetPosition,
+                _moveSpeed * Time.deltaTime
+            );
+        }
+    }
+}
