@@ -51,5 +51,14 @@ namespace LaneHopper
                 _moveSpeed * Time.deltaTime
             );
         }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if(other.CompareTag("Obstacle"))
+            {
+                Debug.Log("Hit obstacle");
+                Time.timeScale = 0f;
+            }   
+        }
     }
 }
