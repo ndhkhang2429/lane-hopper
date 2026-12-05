@@ -6,7 +6,7 @@ namespace LaneHopper
     {
         [SerializeField] private Obstacle _obstaclePrefab;
         [SerializeField] private float _spawnInterval = 1f;
-        [SerializeField] private float _laneWidth = 1.5f;
+        [SerializeField] private GameConfigSO _config;
 
         private float _timer;
 
@@ -28,8 +28,8 @@ namespace LaneHopper
             // Pick random lane 0 (left), 1 (mid), 2 (right)
             int randomLane = Random.Range(0, 3);
 
-            // Tính tọa độ X giống hệt Player: lane 0 -> -_laneWidth, lane 1 -> 0, lane 2 -> +_laneWidth
-            float spawnX = (randomLane - 1) * _laneWidth;
+            // Cal the X-coordinate to be identical to the Player's: lane 0 -> -_laneWidth, lane 1 -> 0, lane 2 -> +_laneWidth
+            float spawnX = _config.GetLaneX(randomLane);
 
             Vector3 spawnPosition = new Vector3(spawnX, transform.position.y, 0f);
 

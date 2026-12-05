@@ -349,6 +349,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 643820262}
+  - component: {fileID: 643820263}
   m_Layer: 0
   m_Name: ObstacleSpawner
   m_TagString: Untagged
@@ -371,6 +372,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &643820263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643820261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2402c704fbd707f4193776f5d3ee3401, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaneHopper.ObstacleSpawner
+  _obstaclePrefab: {fileID: 2322205930209870032, guid: 367f4db7cba370a409a5a58a72e70f7b, type: 3}
+  _spawnInterval: 1
+  _config: {fileID: 11400000, guid: 609f35a949fb12a45b7fb1e3a2c7cbc2, type: 2}
 --- !u!1 &1665609046
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,7 +493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625ff1e0a31208c41afdf2ebba86cc4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneHopper.PlayerLaneMover
-  _laneWidth: 1.5
+  _config: {fileID: 11400000, guid: 609f35a949fb12a45b7fb1e3a2c7cbc2, type: 2}
   _moveSpeed: 15
 --- !u!61 &1665609050
 BoxCollider2D:

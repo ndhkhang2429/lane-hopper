@@ -5,7 +5,7 @@ namespace LaneHopper
 {
     public class PlayerLaneMover : MonoBehaviour
     {
-        [SerializeField] private float _laneWidth = 1.5f;
+        [SerializeField] private GameConfigSO _config;
         [SerializeField] private float _moveSpeed = 15f;
 
         private int _currentLane = 1; // 0 = left, 1 = middle, 2 = right
@@ -41,7 +41,7 @@ namespace LaneHopper
 
         private void MoveToTargetLane()
         {
-            float targetX = (_currentLane - 1) * _laneWidth;
+            float targetX = _config.GetLaneX(_currentLane);
 
             Vector3 targetPosition = new Vector3(targetX, transform.position.y, transform.position.z);
 
