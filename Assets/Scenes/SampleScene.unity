@@ -418,9 +418,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f14d73258424d7242a7190f108facf87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _levelDuration: 30
+  _levelDuration: 5
   _gameOverPanel: {fileID: 1575448940}
-  _levelCompletePanel: {fileID: 0}
+  _levelCompletePanel: {fileID: 1567926105}
   _coinText: {fileID: 1086302898}
 --- !u!4 &418443133
 Transform:
@@ -1913,8 +1913,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
+  - {fileID: 418443133}
   - {fileID: 1665609048}
   - {fileID: 643820262}
   - {fileID: 1456689377}
   - {fileID: 1511649599}
-  - {fileID: 418443133}
