@@ -2,7 +2,7 @@
 
 namespace LaneHopper
 {
-    public class Obstacle : MonoBehaviour
+    public class FallingMover : MonoBehaviour
     {
         [SerializeField] private float _fallSpeed = 6f;
 

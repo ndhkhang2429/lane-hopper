@@ -58,7 +58,18 @@ namespace LaneHopper
         {
             if (other.CompareTag("Obstacle"))
             {
-                _gameManager.GameOver();
+                if (_gameManager != null)
+                {
+                    _gameManager.GameOver();
+                }
+            }
+            else if (other.CompareTag("Coin"))
+            {
+                if (_gameManager != null)
+                {
+                    _gameManager.AddCoin(1);
+                }
+                Destroy(other.gameObject);
             }
         }
     }

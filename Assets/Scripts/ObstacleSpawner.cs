@@ -4,11 +4,21 @@ namespace LaneHopper
 {
     public class ObstacleSpawner : MonoBehaviour
     {
-        [SerializeField] private Obstacle _obstaclePrefab;
+        [SerializeField] private FallingMover _obstaclePrefab;
+        [SerializeField] private FallingMover _coinPrefab;
+        [SerializeField, Range(0f, 1f)] private float _coinChance = 0.3f;
         [SerializeField] private float _spawnInterval = 1f;
         [SerializeField] private GameConfigSO _config;
 
         private float _timer;
+
+        private void Start()
+        {
+            // Warn loudly instead of failing silently when a reference is missing
+            if (_obstaclePrefab == null) Debug.LogWarning("Obstacle prefab is not assigned", this);
+            if (_coinPrefab == null) Debug.LogWarning("Coin prefab is not assigned", this);
+            if (_config == null) Debug.LogWarning("Game config is not assigned", this);
+        }
 
         private void Update()
         {
@@ -16,25 +26,25 @@ namespace LaneHopper
 
             if (_timer >= _spawnInterval)
             {
-                SpawnObstacle();
-                _timer = 0f;
+                SpawnItem();
+                _timer -= _spawnInterval;
             }
         }
 
-        private void SpawnObstacle()
+        private void SpawnItem()
         {
-            if (_obstaclePrefab == null) return;
-
-            // Pick random lane 0 (left), 1 (mid), 2 (right)
+            // Pick a random lane: 0 = left, 1 = middle, 2 = right
             int randomLane = Random.Range(0, 3);
+            Vector3 spawnPosition = new Vector3(_config.GetLaneX(randomLane), transform.position.y, 0f);
 
-            // Cal the X-coordinate to be identical to the Player's: lane 0 -> -_laneWidth, lane 1 -> 0, lane 2 -> +_laneWidth
-            float spawnX = _config.GetLaneX(randomLane);
+            // Roll a number in 0..1; below _coinChance means a coin
+            bool shouldSpawnCoin = Random.value < _coinChance;
+            FallingMover prefabToSpawn = shouldSpawnCoin ? _coinPrefab : _obstaclePrefab;
 
-            Vector3 spawnPosition = new Vector3(spawnX, transform.position.y, 0f);
-
-            Instantiate(_obstaclePrefab, spawnPosition, Quaternion.identity);
+            if (prefabToSpawn != null)
+            {
+                Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+            }
         }
     }
 }
-
