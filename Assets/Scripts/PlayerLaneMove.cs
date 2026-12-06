@@ -19,7 +19,7 @@ namespace LaneHopper
 
         private void HandleInput()
         {
-            if (_gameManager != null && _gameManager.IsGameOver) return;
+            if (_gameManager != null && _gameManager.IsRunOver)return;
             if(Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
             {
                 float touchX = Pointer.current.position.ReadValue().x;

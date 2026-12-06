@@ -8,30 +8,54 @@ namespace LaneHopper
     {
         private const string TotalCoinsKey = "total_coins";
 
+        [Header("Level Setting")]
+        [SerializeField] private float _levelDuration = 30f;
+
+        [Header("UI References")]
         [SerializeField] private GameObject _gameOverPanel;
+        [SerializeField] private GameObject _levelCompletePanel;
         [SerializeField] private TMP_Text _coinText;
 
-        private bool _isGameOver;
+        private bool _isRunOver;
         private int _runCoins;
+        private float _elapsed;
 
-        // Property chỉ đọc cho phép các script khác kiểm tra trạng thái thua
-        public bool IsGameOver => _isGameOver;
+        // Property chỉ đọc cho phép các script khác kiểm tra trạng thái kết thúc ván (thắng hoặc thua)
+        public bool IsRunOver => _isRunOver;
 
         private void Start()
         {
             Time.timeScale = 1f;
             _runCoins = 0;
+            _elapsed = 0f;
             UpdateCoinUI();
 
             if (_gameOverPanel != null)
             {
                 _gameOverPanel.SetActive(false);
             }
+
+            if (_levelCompletePanel != null)
+            {
+                _levelCompletePanel.SetActive(false);
+            }
+        }
+
+        private void Update()
+        {
+            if (_isRunOver) return;
+
+            _elapsed += Time.deltaTime;
+
+            if (_elapsed >= _levelDuration)
+            {
+                LevelComplete();
+            }
         }
 
         public void AddCoin(int amount)
         {
-            if (_isGameOver) return;
+            if (_isRunOver) return;
 
             _runCoins += amount;
             UpdateCoinUI();
@@ -47,15 +71,29 @@ namespace LaneHopper
 
         public void GameOver()
         {
-            if (_isGameOver) return;
+            if (_isRunOver) return;
 
-            _isGameOver = true;
+            _isRunOver = true;
             Time.timeScale = 0f;
             SaveRunCoins();
 
             if (_gameOverPanel != null)
             {
                 _gameOverPanel.SetActive(true);
+            }
+        }
+
+        public void LevelComplete()
+        {
+            if (_isRunOver) return;
+
+            _isRunOver = true;
+            Time.timeScale = 0f;
+            SaveRunCoins();
+
+            if (_levelCompletePanel != null)
+            {
+                _levelCompletePanel.SetActive(true);
             }
         }
 
