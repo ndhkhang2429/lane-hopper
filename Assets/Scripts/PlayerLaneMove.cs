@@ -6,6 +6,7 @@ namespace LaneHopper
     public class PlayerLaneMover : MonoBehaviour
     {
         [SerializeField] private GameConfigSO _config;
+        [SerializeField] private GameManager _gameManager;
         [SerializeField] private float _moveSpeed = 15f;
 
         private int _currentLane = 1; // 0 = left, 1 = middle, 2 = right
@@ -18,6 +19,7 @@ namespace LaneHopper
 
         private void HandleInput()
         {
+            if (_gameManager != null && _gameManager.IsGameOver) return;
             if(Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
             {
                 float touchX = Pointer.current.position.ReadValue().x;
@@ -54,11 +56,10 @@ namespace LaneHopper
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if(other.CompareTag("Obstacle"))
+            if (other.CompareTag("Obstacle"))
             {
-                Debug.Log("Hit obstacle");
-                Time.timeScale = 0f;
-            }   
+                _gameManager.GameOver();
+            }
         }
     }
 }
