@@ -2,7 +2,8 @@
 
 Small Android prototype to practise integrating an ad SDK (Unity LevelPlay) and analytics (Firebase) into a Unity game.
 Unity 6.3 LTS, C#, Input System, built and tested on a real Android phone.
-Times are local (UTC+7). I wrote the code myself, with code review and guidance from an AI assistant.
+Times are local (UTC+7). Gameplay code (steps up to level complete): written by me, reviewed by an AI assistant.
+Ads and analytics code: drafted with AI assistance; I integrated it, reviewed it, tested it on a device and fixed the bugs listed below.
 
 ## Decisions
 
@@ -46,7 +47,29 @@ Times are local (UTC+7). I wrote the code myself, with code review and guidance 
 - **18:20–19:13** Environment issue: Console showed `UnityConnectWebRequestException: Token Exchange failed`. I signed out of the Editor to fix it, and Unity then removed my Personal license and asked to close the project. Fix: Unity Hub → Settings → Licenses → Add → free Personal license, then reopen. Lesson: fix sign-in from Unity Hub, not by signing out in the Editor.
 - **19:15** Level complete after 30 seconds, Level Complete panel with NEXT.
 
-## Next
-- Integrate Unity LevelPlay (test mode): rewarded Continue, rewarded x2 coins, interstitial.
-- Integrate Firebase Analytics: `level_start`, `level_complete`, `level_fail`, `ad_rewarded_watched`, `ad_interstitial_shown`.
-- Build APK, record a short video of ads + Firebase DebugView, write README.
+- **22:15–22:35** LevelPlay dashboard: Android app "Not live yet", COPPA = not directed to children (directed apps only get non-personalised ads, much lower revenue). Ad units `rewarded_continue` (reward Continue x1) and `interstitial_level`.
+- **22:40** Installed Ads Mediation (`com.unity.services.levelplay`) 9.7.1 from Unity Registry; it also installs External Dependency Manager (EDM). Chose "Always Resolve".
+- **22:44–22:50** `AdsManager`: subscribe to `OnInitSuccess`/`OnInitFailed` before `LevelPlay.Init`; unsubscribe in `OnDestroy` (static events outlive the object).
+  - Bug: `Init` ran again on every Restart because the scene reload creates a new `AdsManager`. Fix: static `s_initStarted` / `s_isInitialized` (two flags so a Restart during a slow init does not init twice; reset on failure to allow retry).
+- **22:58–23:30** Rewarded Continue + rewarded x2 coins + interstitial every 3rd completed level (skipped if the player just watched x2). Reward is granted in `OnAdRewarded`, not `OnAdClosed`. Buttons only appear when `IsAdReady()`. Ad objects destroyed in `OnDestroy`.
+  - Bug: after a revive, coins were added to the saved total twice (5 + 8 instead of 8). Fix: save only the unsaved difference (`_savedCoins`).
+  - Bug risk: double tap on CONTINUE. Fix: hide the button before showing the ad.
+- Analytics kept behind one `AnalyticsManager` class, so swapping the backend does not touch `GameManager`.
+
+### 2026-12-07
+- **14:05–14:18** Firebase Analytics 14.2.0.
+  - Problem: installing Firebase `.tgz` packages failed ("Unable to add packages"). Cause: LevelPlay already installed Unity's External Dependency Manager 2.1.1, while the Firebase tarball depends on Google's `com.google.external-dependency-manager`, which is not on the Unity Registry. Fix: import `FirebaseAnalytics.unitypackage` and untick its bundled `ExternalDependencyManager` folder so only one EDM exists.
+  - `google-services.json` in `Assets/`. `FirebaseApp.CheckAndFixDependenciesAsync()` in `Awake`, events sent only when ready.
+  - DebugView: `adb shell setprop debug.firebase.analytics.app com.hoangkhang.lanehopper` makes the phone send events immediately instead of batching.
+- **14:20–16:30** Build And Run on Android 13 phone. Firebase DebugView received all events: `level_start`, `level_fail`, `level_complete`, `ad_rewarded_watched`, `ad_interstitial_shown` (plus automatic `screen_view`, `session_start`, `user_engagement`).
+  - Problem: the phone showed **live ads**, not test ads, including a real-money gambling ad. Cause: a "Not live yet" app is not automatically in test mode, and my phone was not registered as a test device. Risks: clicking your own live ads counts as invalid traffic and can get the account banned; gambling ads are not acceptable for a casual game. Fix: register the phone's advertising ID as a test device (and force test mode for Unity Ads), never click live ads on my own app, and block sensitive ad categories before any real release.
+
+## Events
+
+| Event | Parameters | Why |
+|---|---|---|
+| `level_start` | `level` | Funnel start |
+| `level_fail` | `level`, `seconds`, `coins` | Where players die, to tune difficulty |
+| `level_complete` | `level`, `coins` | Completion rate per level |
+| `ad_rewarded_watched` | `placement` (`continue` / `double_coins`) | Which rewarded placement players value |
+| `ad_interstitial_shown` | `level` | Interstitial frequency vs. retention |

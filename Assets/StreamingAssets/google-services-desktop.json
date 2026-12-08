@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "543607903973",
+    "project_id": "lane-hopper-cd5c2",
+    "storage_bucket": "lane-hopper-cd5c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543607903973:android:47c0a5de1909b5be21e60c",
+        "android_client_info": {
+          "package_name": "com.hoangkhang.lanehopper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8tdiMMub22nm5jAoJBDjRR3sCrICf9xo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
