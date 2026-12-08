@@ -3,6 +3,8 @@
 A small Android prototype made to practise **integrating an ad SDK and an analytics SDK into a Unity mobile game**.
 One-tap 3-lane dodge game: tap left/right to change lane, avoid obstacles, collect coins, survive 30 seconds to clear a level.
 
+<img src="Docs/demo.gif" width="270" alt="Gameplay with LevelPlay test ads">
+
 ![Firebase DebugView](Docs/debugview.png)
 
 ## What it shows

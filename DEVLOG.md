@@ -63,6 +63,7 @@ Ads and analytics code: drafted with AI assistance; I integrated it, reviewed it
   - DebugView: `adb shell setprop debug.firebase.analytics.app com.hoangkhang.lanehopper` makes the phone send events immediately instead of batching.
 - **14:20–16:30** Build And Run on Android 13 phone. Firebase DebugView received all events: `level_start`, `level_fail`, `level_complete`, `ad_rewarded_watched`, `ad_interstitial_shown` (plus automatic `screen_view`, `session_start`, `user_engagement`).
   - Problem: the phone showed **live ads**, not test ads, including a real-money gambling ad. Cause: a "Not live yet" app is not automatically in test mode, and my phone was not registered as a test device. Risks: clicking your own live ads counts as invalid traffic and can get the account banned; gambling ads are not acceptable for a casual game. Fix: register the phone's advertising ID as a test device (and force test mode for Unity Ads), never click live ads on my own app, and block sensitive ad categories before any real release.
+- **2026-12-08 15:27–16:14** Fixed test ads. The phone had its Advertising ID deleted (Android 12+ privacy option), so I generated a new one first. Registered it as a test device in Unity Monetization → Settings → Test device and in LevelPlay → Setup → Test devices with network "ironSource Bidding" (the live ads came from ironSource Ads, the only network enabled). After restarting the app, the phone shows "ironSource Demo" test ads (video in README).
 
 ## Events
 
